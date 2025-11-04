@@ -3,12 +3,17 @@ from app.repository import repository
 from app.game import GameSchema, GameUpdateSchema, Game
 from datetime import datetime
 from typing import Dict
+from uuid import uuid4
 
 app = FastAPI()
 
+@app.get("/")
+def init_project():
+    return {"status": 200}
+
 @app.post("/game")
 def save_game(gameDto: GameSchema):
-    game = Game.model_construct(**gameDto.model_dump())
+    game = Game.model_construct(**{"id": str(uuid4()) ,**gameDto.model_dump()})
     return repository.save_game(game)
 
 @app.get("/games", response_model=Dict)
@@ -56,6 +61,3 @@ def delete_game(id: str):
         raise HTTPException(404, "jogo não encontrado")
     repository.delete_game(id)
 
-@app.on_event("startup")
-def startup():
-    print("Iniciando Aplicação startup")

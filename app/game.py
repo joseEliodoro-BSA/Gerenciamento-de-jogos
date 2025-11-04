@@ -1,10 +1,9 @@
 from pydantic import BaseModel, field_serializer
 from datetime import datetime
-from uuid import uuid4
 
 
 class Game(BaseModel):
-    id: str = str(uuid4()) 
+    id: str
     nome: str
     data_lancamento: datetime
     data_update: datetime | None = None
